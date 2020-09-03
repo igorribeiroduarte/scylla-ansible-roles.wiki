@@ -216,19 +216,33 @@ scylla_rpc_address: "{{ vars['ansible_'~scylla_nic].ipv4.address }}"
 scylla_broadcast_address: "{{ vars['ansible_'~scylla_nic].ipv4.address }}"
 ```
 
+#### Scylla API configuration (best to leave at default):
+```
 scylla_api_address: '127.0.0.1'
 scylla_api_port: '10000'
+```
 
-scylla_yaml_params:
-  authorizer: CassandraAuthorizer
-  authenticator: PasswordAuthenticator
-  enable_sstables_mc_format: true
-  internode_compression: all
+#### Scylla SSL settings:
+Setting these will attempt to generate a self-signed CA and derived certificates, and push them into the nodes for inter-node comms and client-node comms. If no SSL is required, set both types of comms to `enabled: false`. 
 
+```
 scylla_ssl:
-  cert_path: /etc/scylla/
+  cert_path: /etc/scylla/ # path on the node, where the certificates will be stored
   internode:
     enabled: true
     internode_encryption: all
   client:
     enabled: false
+```
+
+#### All other sctlla.yaml parameters:
+Set them under the catchall `scylla_yaml_params` variable as follows:
+```
+scylla_yaml_params:
+  authorizer: CassandraAuthorizer
+  authenticator: PasswordAuthenticator
+  enable_sstables_mc_format: true
+  internode_compression: all
+```
+
+##### NOTE: In order to avoid outages, changes to scylla.yaml will NOT trigger a service restart. Please use the `rolling_restart.yml` playbook if cluster-wide configuration changes have occurred. 
