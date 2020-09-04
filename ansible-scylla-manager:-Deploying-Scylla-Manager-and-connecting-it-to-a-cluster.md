@@ -113,9 +113,16 @@ Example expanding upon the inventory presented in the `ansible-scylla-node` docu
 ## Example playbook
 
 ```
+# manager.yml
 - hosts: scylla-manager
   roles:
     - role: ansible-scylla-manager
 ```
 
 #### NOTE: You should have the `ansible-scylla-node` role available in your local `roles` directory
+
+### Executing the playbook
+
+```
+ansible-playbook -i inventory.ini -e '@parameters.yml' manager.yml
+```
