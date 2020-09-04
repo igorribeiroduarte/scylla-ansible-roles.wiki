@@ -382,3 +382,10 @@ And the playbook execution:
 ```
 ansible-playbook -i inventory.ini -e '@parameters.yml' scylla_nodes.yml
 ```
+
+## Outputs
+
+When the playbook is done running, depending on the settings provided, you will end up with some produced files:
+- `scyllamgr_auth_token.txt`: this is the token configured in all the scylla-manager-agent configuration files across the cluster. Use it with the `ansible-scylla-manager` role to connect the Manager to the Scylla cluster.
+- `scylla_servers.yml`: this file will be useful for setting up Scylla Monitoring, use it with the `ansible-scylla-monitoring` role in order to configure monitoring for the cluster.
+- `ssl/ca` and `ssl/HOST` directories and their contents: These are the certificates generated and deployed in case SSL was enabled with the `ansible-scylla-node` role. Please store these safely
