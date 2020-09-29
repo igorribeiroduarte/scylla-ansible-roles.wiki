@@ -199,7 +199,7 @@ io_properties:
 ```
 
 #### Scylla seeds list (required)
-This is an important setting that will populate the cluster's seed list. If running on a multi-DC cluster, it is a good idea to have a few seeds in each cluster. The default setting simply sets the first 3 nodes in the inventory as seeds, which is usually suboptimal, so this variable is important to set:
+This is an important setting that will populate the cluster's seed list. If running on a multi-DC cluster, it is a good idea to have a few seeds in each cluster. The default setting simply sets the first 3 nodes in the inventory as seeds, which is usually sub-optimal, so this variable is important to set:
 ```
 scylla_seeds:
   - 10.1.0.1
@@ -226,7 +226,7 @@ scylla_api_port: '10000'
 ```
 
 #### SSL configuration for Scylla nodes:
-If no certificates are present, the role will generate a selfsigned CA and node certificates locally and push them out to all the nodes.
+If no certificates are present, the role will generate a self-signed CA and node certificates locally and push them out to all the nodes.
 WARNING: if a local `./ssl` directory is not present and populated by existing certificates, it will be generated and certificates on the nodes will be overwritten with new certificates.
 To use existing certificates:
 1. To use your own CA, place it in `./ssl/ca/SCYLLA_CLUSTER_NAME-ca.pem` and derived per-node certificates will be generated from it, if they are not present.
