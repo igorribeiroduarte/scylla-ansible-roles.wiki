@@ -245,7 +245,7 @@ scylla_ssl:
     enabled: false
 ```
 
-#### All other sctlla.yaml parameters:
+#### All other scylla.yaml parameters:
 Set them under the catchall `scylla_yaml_params` variable as follows:
 ```
 scylla_yaml_params:
