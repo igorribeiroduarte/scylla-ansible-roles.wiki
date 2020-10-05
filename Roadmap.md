@@ -10,7 +10,7 @@ Requirement:
 - The provisioning should produce a ready-to-use ansible inventory
 
 
-## Loader role
+## Client role
 
 Ansible role configuring a loader for benchmarking or use as client for Scylla clusters
 
@@ -19,6 +19,15 @@ Requirement:
 - tlp-stress (c* drivers/Scylla shard-aware drivers)
 - YCSB
 - Generic client node with a Scylla drivers preinstalled (go, c++, java, python)
+
+
+## Day2 ops
+
+Keep expanding the playbooks to cover all the standard procedures from Scylla docs
+
+
+
+***
 
 
 # Minor features
