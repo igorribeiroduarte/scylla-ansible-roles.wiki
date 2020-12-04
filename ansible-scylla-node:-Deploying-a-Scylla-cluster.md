@@ -389,3 +389,16 @@ When the playbook is done running, depending on the settings provided, you will 
 - `scyllamgr_auth_token.txt`: this is the token configured in all the scylla-manager-agent configuration files across the cluster. Use it with the `ansible-scylla-manager` role to connect the Manager to the Scylla cluster.
 - `scylla_servers.yml`: this file will be useful for setting up Scylla Monitoring, use it with the `ansible-scylla-monitoring` role in order to configure monitoring for the cluster.
 - `ssl/ca` and `ssl/HOST` directories and their contents: These are the certificates generated and deployed in case SSL was enabled with the `ansible-scylla-node` role. Please store these safely
+
+
+
+## Additional variables and tuning
+
+### sysctl 
+
+The role has the facility to adjust sysctl settings, that might be required by the Scylla team or by your cloud platform support for optimal performance. The `defaults/main.yml` settings contain a set of recommended sysctl settings under the `sysctl` variable as well as a flag determining whether or not sysctl changes will be applied at all called `update_sysctl` which has to be set to `True` for changes to take place. 
+
+
+### ELRepo kernel
+
+When using the ELRepo kernel, it will get installed but __not activated__ until the next reboot. In order to switch to the new kernel, please make sure you restart the nodes after applying the role. If done in an active cluster, perform a rolling restart either manually or using the rolling restart playbook. 
