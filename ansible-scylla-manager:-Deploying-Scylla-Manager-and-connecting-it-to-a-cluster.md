@@ -110,6 +110,50 @@ Example expanding upon the inventory presented in the `ansible-scylla-node` docu
 10.128.0.4 dc=us-central1 rack=rack-a
 ```
 
+## Defining Alert Manager rules
+* The role is always going to install rules that come with a Monitoring release: `prometheus.rules.yml`.
+* One can provide a file with a custom set of rules via `prometheus_rules_file` parameter, e.g. 
+
+```
+prometheus_rules_file: my_awesome_alerts.rules.yml
+```
+
+__IMPORTANT__: When provided these rules are going to be installed **in addition** to rules in `prometheus.rules.yml`!
+
+* In order to filter out some rules from the `prometheus.rules.yml` one can use a `scylla_monitoring_default_alert_reject_filter` parameter and set it to a regular expression that will be used to filter
+out rules by according to an `alert` field value.
+
+For example to filter out every rule that ends with "Full" or starts with "cql":
+```
+scylla_monitoring_default_alert_reject_filter: ".*Full|cql.*"
+```
+
+### Example of a custom alerts rules file:
+
+```
+groups:
+- name: scylla.rules
+  rules:
+  - alert: DiskFull
+    expr: node_filesystem_avail_bytes{mountpoint="/var/lib/scylla"} / node_filesystem_size_bytes{mountpoint="/var/lib/scylla"}
+      * 100 < 25
+    for: 30s
+    labels:
+      severity: "warn"
+    annotations:
+      description: '{{ $labels.instance }} has less than 25% free disk space.'
+      summary: Instance {{ $labels.instance }} low disk space
+  - alert: DiskFull
+    expr: node_filesystem_avail_bytes{mountpoint="/var/lib/scylla"} / node_filesystem_size_bytes{mountpoint="/var/lib/scylla"}
+      * 100 < 20
+    for: 30s
+    labels:
+      severity: "error"
+    annotations:
+      description: '{{ $labels.instance }} has less than 20% free disk space.'
+      summary: Instance {{ $labels.instance }} low disk space
+```
+
 ## Example playbook
 
 ```
